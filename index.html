@@ -1,124 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101b17">
-  <title>FreshGo — Everyday groceries, made fresh</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreshGo - AI Grocery Shopping with Grocy</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="announcement"><span>✦</span> Fresh picks. Fair prices. Delivered with care.</div>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="FreshGo home">
-      <span class="brand-mark">F</span><span>fresh<span class="brand-accent">go</span><small>GROCERIES, SIMPLIFIED</small></span>
-    </a>
-    <div class="search-wrap">
-      <span class="search-icon">⌕</span>
-      <input id="searchInput" type="search" placeholder="Search for fruits, milk, snacks..." autocomplete="off">
-      <kbd>⌕</kbd>
-    </div>
-    <div class="header-actions">
-      <button class="icon-action" id="cartButton" aria-label="Open cart">
-        <span class="bag-icon">▣</span><span class="action-label">My cart</span><b id="cartCount" class="cart-count">0</b>
-      </button>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR DAILY DOSE OF FRESH</div>
-        <h1>Good food.<br><em>Good mood.</em></h1>
-        <p>Everyday essentials and fresh favourites, all in one happy place.</p>
-        <a href="#shop" class="hero-cta">Explore groceries <span>↗</span></a>
-        <div class="hero-trust"><span>✳ Carefully selected</span><span>✳ Everyday value</span></div>
-      </div>
-      <div class="hero-art" aria-label="Fresh groceries illustration">
-        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-        <div class="hero-fruit fruit-a">🍊</div><div class="hero-fruit fruit-b">🥑</div>
-        <div class="hero-fruit fruit-c">🍓</div><div class="hero-fruit fruit-d">🥬</div>
-        <div class="hero-sticker">FRESH<br>EVERY<br>DAY</div>
-      </div>
-      <div class="hero-bottom"><span>01 / 07</span><span class="hero-line"></span><span>FRESHNESS THAT FEELS GOOD</span></div>
-    </section>
-
-    <section class="benefits" aria-label="Shopping benefits">
-      <div><span class="benefit-icon">✦</span><span><b>Fresh choices</b><small>Everyday essentials</small></span></div>
-      <div><span class="benefit-icon">♡</span><span><b>Easy shopping</b><small>Simple and convenient</small></span></div>
-      <div><span class="benefit-icon">✓</span><span><b>Clear pricing</b><small>No surprise totals</small></span></div>
-    </section>
-
-    <section class="shop-section" id="shop">
-      <div class="section-heading">
-        <div><div class="eyebrow">THE FRESHGO MARKET</div><h2>Find your <em>favourites.</em></h2><p>Good things for your kitchen, home and everyday routine.</p></div>
-        <div class="product-total"><strong id="productTotal">140</strong><span>products<br>to explore</span></div>
-      </div>
-      <nav class="category-nav" id="categoryNav" aria-label="Product categories"></nav>
-      <div class="toolbar">
-        <div><span class="result-label">SHOWING</span> <strong id="resultCount">140</strong> <span class="result-label">ITEMS</span></div>
-        <label class="sort-control">Sort by
-          <select id="sortSelect">
-            <option value="featured">Featured</option>
-            <option value="low">Price: Low to high</option>
-            <option value="high">Price: High to low</option>
-            <option value="az">Name: A to Z</option>
-          </select>
-        </label>
-      </div>
-      <div id="productGrid" class="product-grid"></div>
-      <div id="emptyState" class="empty-state" hidden><span>⌕</span><h3>No products found</h3><p>Try another search or category.</p><button id="clearFilters" class="outline-btn">Clear filters</button></div>
-    </section>
-
-    <section class="closing-banner">
-      <div><span class="eyebrow">A LITTLE FRESHNESS GOES A LONG WAY</span><h2>Make everyday<br><em>a little better.</em></h2></div>
-      <a href="#shop" class="hero-cta">Shop FreshGo <span>↗</span></a>
-      <span class="banner-leaf">✳</span>
-    </section>
-  </main>
-
-  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">F</span><span>fresh<span class="brand-accent">go</span><small>GROCERIES, SIMPLIFIED</small></span></a><p>Fresh choices for everyday living.</p><span>© 2026 FreshGo. Made for better everyday shopping.</span></footer>
-
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
-    <div class="drawer-head"><div><span class="eyebrow">YOUR BASKET</span><h2>My cart <span id="drawerItemCount">(0)</span></h2></div><button class="close-btn" id="closeCart" aria-label="Close cart">×</button></div>
-    <div class="cart-items" id="cartItems"></div>
-    <div class="cart-empty" id="cartEmpty"><span>🧺</span><h3>Your cart is waiting</h3><p>Add a few fresh favourites to get started.</p></div>
-    <div class="cart-summary" id="cartSummary">
-      <div class="summary-line"><span>Subtotal</span><b id="cartSubtotal">₹0</b></div>
-      <div class="summary-line"><span>Delivery</span><b class="free-delivery">FREE</b></div>
-      <div class="summary-line total-line"><span>Total</span><b id="cartTotal">₹0</b></div>
-      <button class="checkout-btn" id="checkoutButton">Continue to checkout <span>→</span></button>
-      <small class="secure-note">✦ Simple demo checkout · No online payment</small>
-    </div>
-  </aside>
-
-  <div class="modal-backdrop" id="checkoutBackdrop">
-    <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-      <div class="modal-head"><div><span class="eyebrow">ALMOST THERE</span><h2 id="checkoutTitle">Delivery details</h2></div><button class="close-btn" id="closeCheckout" aria-label="Close checkout">×</button></div>
-      <form id="checkoutForm">
-        <label>Full name<input name="customerName" required maxlength="70" placeholder="Your name"></label>
-        <label>Phone number<input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"></label>
-        <label>Delivery address<textarea name="address" required maxlength="250" rows="3" placeholder="House / street / area / city"></textarea></label>
-        <div class="checkout-total"><span>Order total</span><strong id="checkoutTotal">₹0</strong></div>
-        <button class="checkout-btn" type="submit">Place demo order <span>→</span></button>
-        <p class="form-note">This is a front-end demo. No payment will be collected.</p>
-      </form>
-    </section>
-  </div>
-
-  <div class="success-backdrop" id="successBackdrop">
-    <section class="success-modal" role="dialog" aria-modal="true">
-      <div class="success-mark">✓</div><span class="eyebrow">ORDER CONFIRMED</span><h2>That's a fresh choice!</h2>
-      <p>Your demo order has been placed successfully.</p>
-      <div class="order-number">ORDER ID <strong id="orderId"></strong></div>
-      <button class="checkout-btn" id="continueShopping">Continue shopping <span>→</span></button>
-    </section>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="script.js"></script>
+<header>
+<div class="logo">FreshGo<span> • Grocy AI</span></div>
+<div class="search-box"><input id="search" placeholder="🔍 Search rice, milk, fruits..." oninput="render()"></div>
+<nav><button onclick="showCart()">🛒 Cart (<span id="cartCount">0</span>)</button><button onclick="showWish()">❤️ Wishlist</button><button onclick="toggleChat()">💬 Grocy</button></nav>
+</header>
+<div class="hero"><h1>🥦 FreshGo - Fresh Groceries, Delivered Fresh</h1><p>140+ Products • 7 Categories • Grocy AI Assistant • ₹0 Delivery Demo</p><p>👇 Grocy kitta kelu: "Rice irukka?" "Price evlo?" "Fruits kaatu"</p></div>
+<div class="filters">
+<select id="cat" onchange="render()"><option value="">All Categories</option><option>Fruits</option><option>Vegetables</option><option>Snacks</option><option>Dairy Products</option><option>Staples</option><option>Personal Care</option><option>Household</option></select>
+<select id="sort" onchange="render()"><option value="">Sort By</option><option value="low">Price Low to High</option><option value="high">Price High to Low</option><option value="name">Name A-Z</option></select>
+<input id="maxPrice" type="number" placeholder="Max Price ₹" oninput="render()">
+<button onclick="clearFilters()" class="clear-btn">Clear</button>
+</div>
+<div style="padding:0 20px"><b id="count"></b> • Grocy AI ready ✅</div>
+<div class="grid" id="grid"></div>
+<div class="cart-box" id="cartBox"><h3>🛒 Your Cart</h3><div id="cartItems">Cart empty. Add products!</div><h3 id="total" style="margin-top:12px">Total: ₹0</h3><button onclick="checkout()" class="checkout-btn">Proceed to Checkout (Demo)</button><p style="font-size:12px;color:#888;margin-top:6px">* Checkout is demonstration - No real payment / order.</p></div>
+<button class="chat-btn" onclick="toggleChat()">💬</button>
+<div class="chat-win" id="chatWin">
+<div class="chat-head"><span>🤖 Grocy - FreshGo Assistant</span><span style="cursor:pointer" onclick="toggleChat()">✕</span></div>
+<div class="chat-msgs" id="chatMsgs"><div class="msg bot">Hi! I'm Grocy, your FreshGo shopping assistant! 👋<br><br>You can ask me about:<br>• Grocery products<br>• Product prices<br>• Fruits and vegetables<br>• Rice and grains<br>• Dairy products<br>• Snacks • Cart • Wishlist • Checkout<br><br>What would you like to explore today?</div></div>
+<div class="chat-input"><input id="chatInput" placeholder="Rice irukka? Price evlo?" onkeypress="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Send</button></div>
+</div>
+<script src="script.js"></script>
 </body>
 </html>
